@@ -8,7 +8,7 @@
 
     <Grid Margin="10">
         <Grid.RowDefinitions>
-            <RowDefinition Height="280"/>
+            <RowDefinition Height="380"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="40"/>
         </Grid.RowDefinitions>
@@ -59,6 +59,21 @@
             Margin="0,3"
             Click="TestServer_Click"/>
 
+            <Button Content="Test View Books"
+            Height="35"
+            Margin="0,3"
+            Click="TestViewBooks_Click"/>
+
+            <Button Content="Test View Members"
+            Height="35"
+            Margin="0,3"
+            Click="TestViewMembers_Click"/>
+
+            <Button Content="Test View Loans"
+            Height="35"
+            Margin="0,3"
+            Click="TestViewLoans_Click"/>
+
             <Button Content="Initialise Database"
             Height="35"
             Margin="0,3"
@@ -75,22 +90,22 @@
 
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="Loan ID"
-                                        Binding="{Binding ID}"/>
+                        Binding="{Binding Id}"/>
 
                     <DataGridTextColumn Header="Book"
-                                        Binding="{Binding Book.Title}"/>
+                        Binding="{Binding BookTitle}"/>
 
                     <DataGridTextColumn Header="Member"
-                                        Binding="{Binding Member.Name}"/>
+                        Binding="{Binding MemberName}"/>
 
                     <DataGridTextColumn Header="Loan Date"
-                                        Binding="{Binding LoanDate}"/>
+                        Binding="{Binding LoanDate}"/>
 
                     <DataGridTextColumn Header="Due Date"
-                                        Binding="{Binding DueDate}"/>
+                        Binding="{Binding DueDate}"/>
 
                     <DataGridTextColumn Header="Renewals"
-                                        Binding="{Binding NumberOfRenewals}"/>
+                        Binding="{Binding NumberOfRenewals}"/>
                 </DataGrid.Columns>
             </DataGrid>
         </StackPanel>

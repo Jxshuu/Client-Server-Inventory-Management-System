@@ -9,6 +9,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Assignment2_Shared\Assignment2_Shared.csproj" />
     <ProjectReference Include="..\Assignment2_StartingPoint\Assignment2_StartingPoint.csproj" />
   </ItemGroup>
 

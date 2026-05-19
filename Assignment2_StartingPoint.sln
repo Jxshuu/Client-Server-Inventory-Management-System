@@ -11,6 +11,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assignment2_WPF_GUI", "Assi
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assignment2_Server", "Assignment2_Server\Assignment2_Server.csproj", "{566F4223-18D1-4641-AA25-C5D15DD1CDCD}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assignment2_Shared", "Assignment2_Shared\Assignment2_Shared.csproj", "{A6FCA531-95CF-4408-A066-A8B1292849E2}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -33,6 +35,10 @@ Global
 		{566F4223-18D1-4641-AA25-C5D15DD1CDCD}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{566F4223-18D1-4641-AA25-C5D15DD1CDCD}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{566F4223-18D1-4641-AA25-C5D15DD1CDCD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A6FCA531-95CF-4408-A066-A8B1292849E2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A6FCA531-95CF-4408-A066-A8B1292849E2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A6FCA531-95CF-4408-A066-A8B1292849E2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A6FCA531-95CF-4408-A066-A8B1292849E2}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

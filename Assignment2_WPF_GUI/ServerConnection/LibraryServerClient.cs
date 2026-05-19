@@ -1,5 +1,7 @@
-﻿using System.IO;
+﻿using Assignment2_Shared;
+using System.IO;
 using System.Net.Sockets;
+using System.Text.Json;
 using System.Threading.Tasks;
 
 namespace Assignment2_WPF_GUI.ServerConnection
@@ -15,7 +17,7 @@ namespace Assignment2_WPF_GUI.ServerConnection
             this.port = port;
         }
 
-        public async Task<string> SendMessageAsync(string message)
+        public async Task<LibraryResponse> SendRequestAsync(LibraryRequest request)
         {
             using TcpClient client = new TcpClient();
 
@@ -27,9 +29,14 @@ namespace Assignment2_WPF_GUI.ServerConnection
 
             writer.AutoFlush = true;
 
-            await writer.WriteLineAsync(message);
+            string requestJson = JsonSerializer.Serialize(request);
 
-            string response = await reader.ReadLineAsync();
+            await writer.WriteLineAsync(requestJson);
+
+            string responseJson = await reader.ReadLineAsync();
+
+            LibraryResponse response =
+                JsonSerializer.Deserialize<LibraryResponse>(responseJson);
 
             return response;
         }

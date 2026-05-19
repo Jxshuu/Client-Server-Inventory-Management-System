@@ -1,9 +1,11 @@
 ﻿using Assignment2_WPF_GUI.GuiPresenters;
 using Assignment2_WPF_GUI.GuiViewData;
 using Assignment2_WPF_GUI.ServerConnection;
+using Assignment2_Shared;
 using Controllers;
 using DTOs;
 using System.Windows;
+using System.Threading.Tasks;
 
 namespace Assignment2_WPF_GUI
 {
@@ -14,61 +16,64 @@ namespace Assignment2_WPF_GUI
             InitializeComponent();
         }
 
-        private void Window_Loaded(object sender, RoutedEventArgs e)
+        private async Task RefreshAllData()
+                {
+                    await LoadBooksFromServer();
+                    await LoadMembersFromServer();
+                    await LoadLoansFromServer();
+                }
+
+        private async void Window_Loaded(object sender, RoutedEventArgs e)
         {
-            RefreshAllData();
+            await RefreshAllData();
         }
 
-        private void Refresh_Click(object sender, RoutedEventArgs e)
+        private async void Refresh_Click(object sender, RoutedEventArgs e)
         {
-            RefreshAllData();
-            StatusTextBlock.Text = "Data refreshed.";
+            await RefreshAllData();
+            StatusTextBlock.Text = "Data refreshed from server.";
         }
 
-        private void RefreshAllData()
+        private async Task LoadBooksFromServer()
         {
-            LoadBooks();
-            LoadMembers();
-            LoadLoans();
+            LibraryServerClient client = new LibraryServerClient("127.0.0.1", 5000);
+
+            LibraryResponse response = await client.SendRequestAsync(new LibraryRequest
+            {
+                RequestType = "ViewBooks"
+            });
+
+            BooksListBox.ItemsSource = response.Books;
         }
 
-        private void LoadBooks()
+        private async Task LoadMembersFromServer()
         {
-            ViewAllBooksController controller =
-                new ViewAllBooksController(new GuiBooksPresenter());
+            LibraryServerClient client = new LibraryServerClient("127.0.0.1", 5000);
 
-            BooksViewData viewData =
-                (BooksViewData)controller.Execute();
+            LibraryResponse response = await client.SendRequestAsync(new LibraryRequest
+            {
+                RequestType = "ViewMembers"
+            });
 
-            BooksListBox.ItemsSource = viewData.Books;
+            MembersListBox.ItemsSource = response.Members;
         }
 
-        private void LoadMembers()
+        private async Task LoadLoansFromServer()
         {
-            ViewAllMembersController controller =
-                new ViewAllMembersController(new GuiMembersPresenter());
+            LibraryServerClient client = new LibraryServerClient("127.0.0.1", 5000);
 
-            MembersViewData viewData =
-                (MembersViewData)controller.Execute();
+            LibraryResponse response = await client.SendRequestAsync(new LibraryRequest
+            {
+                RequestType = "ViewLoans"
+            });
 
-            MembersListBox.ItemsSource = viewData.Members;
+            LoansDataGrid.ItemsSource = response.Loans;
         }
 
-        private void LoadLoans()
+        private async void BorrowBook_Click(object sender, RoutedEventArgs e)
         {
-            ViewCurrentLoansController controller =
-                new ViewCurrentLoansController(new GuiLoansPresenter());
-
-            LoansViewData viewData =
-                (LoansViewData)controller.Execute();
-
-            LoansDataGrid.ItemsSource = viewData.Loans;
-        }
-
-        private void BorrowBook_Click(object sender, RoutedEventArgs e)
-        {
-            BookDTO selectedBook = BooksListBox.SelectedItem as BookDTO;
-            MemberDTO selectedMember = MembersListBox.SelectedItem as MemberDTO;
+            BookData selectedBook = BooksListBox.SelectedItem as BookData;
+            MemberData selectedMember = MembersListBox.SelectedItem as MemberData;
 
             if (selectedBook == null || selectedMember == null)
             {
@@ -76,23 +81,23 @@ namespace Assignment2_WPF_GUI
                 return;
             }
 
-            BorrowBookController controller =
-                new BorrowBookController(
-                    selectedMember.ID,
-                    selectedBook.Id,
-                    new GuiMessagePresenter());
+            LibraryServerClient client = new LibraryServerClient("127.0.0.1", 5000);
 
-            MessageViewData viewData =
-                (MessageViewData)controller.Execute();
+            LibraryResponse response = await client.SendRequestAsync(new LibraryRequest
+            {
+                RequestType = "BorrowBook",
+                BookId = selectedBook.Id,
+                MemberId = selectedMember.Id
+            });
 
-            StatusTextBlock.Text = viewData.Message;
+            StatusTextBlock.Text = response.Message;
 
-            RefreshAllData();
+            await RefreshAllData();
         }
 
-        private void RenewLoan_Click(object sender, RoutedEventArgs e)
+        private async void RenewLoan_Click(object sender, RoutedEventArgs e)
         {
-            LoanDTO selectedLoan = LoansDataGrid.SelectedItem as LoanDTO;
+            LoanData selectedLoan = LoansDataGrid.SelectedItem as LoanData;
 
             if (selectedLoan == null)
             {
@@ -100,23 +105,24 @@ namespace Assignment2_WPF_GUI
                 return;
             }
 
-            RenewLoanController controller =
-                new RenewLoanController(
-                    selectedLoan.Member.ID,
-                    selectedLoan.Book.Id,
-                    new GuiMessagePresenter());
+            LibraryServerClient client = new LibraryServerClient("127.0.0.1", 5000);
 
-            MessageViewData viewData =
-                (MessageViewData)controller.Execute();
+            LibraryResponse response = await client.SendRequestAsync(new LibraryRequest
+            {
+                RequestType = "RenewLoan",
+                BookId = selectedLoan.BookId,
+                MemberId = selectedLoan.MemberId,
+                LoanId = selectedLoan.Id
+            });
 
-            StatusTextBlock.Text = viewData.Message;
+            StatusTextBlock.Text = response.Message;
 
-            RefreshAllData();
+            await RefreshAllData();
         }
 
-        private void ReturnBook_Click(object sender, RoutedEventArgs e)
+        private async void ReturnBook_Click(object sender, RoutedEventArgs e)
         {
-            LoanDTO selectedLoan = LoansDataGrid.SelectedItem as LoanDTO;
+            LoanData selectedLoan = LoansDataGrid.SelectedItem as LoanData;
 
             if (selectedLoan == null)
             {
@@ -124,27 +130,75 @@ namespace Assignment2_WPF_GUI
                 return;
             }
 
-            ReturnBookController controller =
-                new ReturnBookController(
-                    selectedLoan.Member.ID,
-                    selectedLoan.Book.Id,
-                    new GuiMessagePresenter());
+            LibraryServerClient client = new LibraryServerClient("127.0.0.1", 5000);
 
-            MessageViewData viewData =
-                (MessageViewData)controller.Execute();
+            LibraryResponse response = await client.SendRequestAsync(new LibraryRequest
+            {
+                RequestType = "ReturnBook",
+                BookId = selectedLoan.BookId,
+                MemberId = selectedLoan.MemberId,
+                LoanId = selectedLoan.Id
+            });
 
-            StatusTextBlock.Text = viewData.Message;
+            StatusTextBlock.Text = response.Message;
 
-            RefreshAllData();
+            await RefreshAllData();
         }
 
         private async void TestServer_Click(object sender, RoutedEventArgs e)
         {
             LibraryServerClient client = new LibraryServerClient("127.0.0.1", 5000);
 
-            string response = await client.SendMessageAsync("Hello server");
+            LibraryRequest request = new LibraryRequest
+            {
+                RequestType = "Test"
+            };
 
-            StatusTextBlock.Text = response;
+            LibraryResponse response = await client.SendRequestAsync(request);
+
+            StatusTextBlock.Text = response.Message;
+        }
+
+        private async void TestViewBooks_Click(object sender, RoutedEventArgs e)
+        {
+            LibraryServerClient client = new LibraryServerClient("127.0.0.1", 5000);
+
+            LibraryResponse response = await client.SendRequestAsync(new LibraryRequest
+            {
+                RequestType = "ViewBooks"
+            });
+
+            BooksListBox.ItemsSource = response.Books;
+
+            StatusTextBlock.Text = response.Message;
+        }
+
+        private async void TestViewMembers_Click(object sender, RoutedEventArgs e)
+        {
+            LibraryServerClient client = new LibraryServerClient("127.0.0.1", 5000);
+
+            LibraryResponse response = await client.SendRequestAsync(new LibraryRequest
+            {
+                RequestType = "ViewMembers"
+            });
+
+            MembersListBox.ItemsSource = response.Members;
+
+            StatusTextBlock.Text = response.Message;
+        }
+
+        private async void TestViewLoans_Click(object sender, RoutedEventArgs e)
+        {
+            LibraryServerClient client = new LibraryServerClient("127.0.0.1", 5000);
+
+            LibraryResponse response = await client.SendRequestAsync(new LibraryRequest
+            {
+                RequestType = "ViewLoans"
+            });
+
+            LoansDataGrid.ItemsSource = response.Loans;
+
+            StatusTextBlock.Text = response.Message;
         }
 
         private void InitialiseDatabase_Click(object sender, RoutedEventArgs e)

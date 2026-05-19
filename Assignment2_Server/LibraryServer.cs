@@ -1,7 +1,9 @@
-﻿using System;
+﻿using Assignment2_Shared;
+using System;
 using System.IO;
 using System.Net;
 using System.Net.Sockets;
+using System.Text.Json;
 
 namespace Assignment2_Server
 {
@@ -36,11 +38,20 @@ namespace Assignment2_Server
 
                 writer.AutoFlush = true;
 
-                string request = reader.ReadLine();
+                string requestJson = reader.ReadLine();
 
-                Console.WriteLine("Client said: " + request);
+                LibraryRequest request =
+                    JsonSerializer.Deserialize<LibraryRequest>(requestJson);
 
-                writer.WriteLine("Hello client, the server received: " + request);
+                Console.WriteLine("Request received: " + request.RequestType);
+
+                LibraryRequestHandler handler = new LibraryRequestHandler();
+
+                LibraryResponse response = handler.HandleRequest(request);
+
+                string responseJson = JsonSerializer.Serialize(response);
+
+                writer.WriteLine(responseJson);
 
                 client.Close();
 
