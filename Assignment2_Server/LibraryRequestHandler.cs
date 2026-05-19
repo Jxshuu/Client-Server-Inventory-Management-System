@@ -7,6 +7,7 @@ namespace Assignment2_Server
 {
     public class LibraryRequestHandler
     {
+        private readonly object databaseLock = new object();
         public LibraryResponse HandleRequest(LibraryRequest request)
         {
             if (request.RequestType == "Test")
@@ -48,6 +49,11 @@ namespace Assignment2_Server
                 return ViewLoans();
             }
 
+            if (request.RequestType == "InitialiseDatabase")
+            {
+                return InitialiseDatabase();
+            }
+
             return new LibraryResponse
             {
                 Success = false,
@@ -57,62 +63,71 @@ namespace Assignment2_Server
 
         private LibraryResponse BorrowBook(LibraryRequest request)
         {
-            ServerMessagePresenter presenter = new ServerMessagePresenter();
-
-            BorrowBookController controller = new BorrowBookController(
-                request.MemberId,
-                request.BookId,
-                presenter);
-
-            controller.Execute();
-
-            _ = presenter.ViewData;
-
-            return new LibraryResponse
+            lock (databaseLock)
             {
-                Success = true,
-                Message = presenter.Message
-            };
+                ServerMessagePresenter presenter = new ServerMessagePresenter();
+
+                BorrowBookController controller = new BorrowBookController(
+                    request.MemberId,
+                    request.BookId,
+                    presenter);
+
+                controller.Execute();
+
+                _ = presenter.ViewData;
+
+                return new LibraryResponse
+                {
+                    Success = true,
+                    Message = presenter.Message
+                };
+            }
         }
 
         private LibraryResponse RenewLoan(LibraryRequest request)
         {
-            ServerMessagePresenter presenter = new ServerMessagePresenter();
-
-            RenewLoanController controller = new RenewLoanController(
-                request.MemberId,
-                request.BookId,
-                presenter);
-
-            controller.Execute();
-
-            _ = presenter.ViewData;
-
-            return new LibraryResponse
+            lock (databaseLock)
             {
-                Success = true,
-                Message = presenter.Message
-            };
+                ServerMessagePresenter presenter = new ServerMessagePresenter();
+
+                RenewLoanController controller = new RenewLoanController(
+                    request.MemberId,
+                    request.BookId,
+                    presenter);
+
+                controller.Execute();
+
+                _ = presenter.ViewData;
+
+                return new LibraryResponse
+                {
+                    Success = true,
+                    Message = presenter.Message
+                };
+            }
         }
 
         private LibraryResponse ReturnBook(LibraryRequest request)
         {
-            ServerMessagePresenter presenter = new ServerMessagePresenter();
-
-            ReturnBookController controller = new ReturnBookController(
-                request.MemberId,
-                request.BookId,
-                presenter);
-
-            controller.Execute();
-
-            _ = presenter.ViewData;
-
-            return new LibraryResponse
+            lock (databaseLock)
             {
-                Success = true,
-                Message = presenter.Message
-            };
+                ServerMessagePresenter presenter = new ServerMessagePresenter();
+
+                ReturnBookController controller = new ReturnBookController(
+                    request.MemberId,
+                    request.BookId,
+                    presenter);
+
+                controller.Execute();
+
+                _ = presenter.ViewData;
+
+                return new LibraryResponse
+                {
+                    Success = true,
+                    Message = presenter.Message
+                };
+            }
         }
 
         private LibraryResponse ViewBooks()
@@ -203,6 +218,27 @@ namespace Assignment2_Server
             }
 
             return response;
+        }
+
+        private LibraryResponse InitialiseDatabase()
+        {
+            lock (databaseLock)
+            {
+                ServerMessagePresenter presenter = new ServerMessagePresenter();
+
+                InitialiseDatabaseController controller =
+                    new InitialiseDatabaseController(presenter);
+
+                controller.Execute();
+
+                _ = presenter.ViewData;
+
+                return new LibraryResponse
+                {
+                    Success = true,
+                    Message = presenter.Message
+                };
+            }
         }
     }
 }

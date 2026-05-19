@@ -145,63 +145,7 @@ namespace Assignment2_WPF_GUI
             await RefreshAllData();
         }
 
-        private async void TestServer_Click(object sender, RoutedEventArgs e)
-        {
-            LibraryServerClient client = new LibraryServerClient("127.0.0.1", 5000);
-
-            LibraryRequest request = new LibraryRequest
-            {
-                RequestType = "Test"
-            };
-
-            LibraryResponse response = await client.SendRequestAsync(request);
-
-            StatusTextBlock.Text = response.Message;
-        }
-
-        private async void TestViewBooks_Click(object sender, RoutedEventArgs e)
-        {
-            LibraryServerClient client = new LibraryServerClient("127.0.0.1", 5000);
-
-            LibraryResponse response = await client.SendRequestAsync(new LibraryRequest
-            {
-                RequestType = "ViewBooks"
-            });
-
-            BooksListBox.ItemsSource = response.Books;
-
-            StatusTextBlock.Text = response.Message;
-        }
-
-        private async void TestViewMembers_Click(object sender, RoutedEventArgs e)
-        {
-            LibraryServerClient client = new LibraryServerClient("127.0.0.1", 5000);
-
-            LibraryResponse response = await client.SendRequestAsync(new LibraryRequest
-            {
-                RequestType = "ViewMembers"
-            });
-
-            MembersListBox.ItemsSource = response.Members;
-
-            StatusTextBlock.Text = response.Message;
-        }
-
-        private async void TestViewLoans_Click(object sender, RoutedEventArgs e)
-        {
-            LibraryServerClient client = new LibraryServerClient("127.0.0.1", 5000);
-
-            LibraryResponse response = await client.SendRequestAsync(new LibraryRequest
-            {
-                RequestType = "ViewLoans"
-            });
-
-            LoansDataGrid.ItemsSource = response.Loans;
-
-            StatusTextBlock.Text = response.Message;
-        }
-
-        private void InitialiseDatabase_Click(object sender, RoutedEventArgs e)
+        private async void InitialiseDatabase_Click(object sender, RoutedEventArgs e)
         {
             MessageBoxResult result = MessageBox.Show(
                 "This will reset the database. Continue?",
@@ -214,15 +158,16 @@ namespace Assignment2_WPF_GUI
                 return;
             }
 
-            InitialiseDatabaseController controller =
-                new InitialiseDatabaseController(new GuiMessagePresenter());
+            LibraryServerClient client = new LibraryServerClient("127.0.0.1", 5000);
 
-            MessageViewData viewData =
-                (MessageViewData)controller.Execute();
+            LibraryResponse response = await client.SendRequestAsync(new LibraryRequest
+            {
+                RequestType = "InitialiseDatabase"
+            });
 
-            StatusTextBlock.Text = viewData.Message;
+            StatusTextBlock.Text = response.Message;
 
-            RefreshAllData();
+            await RefreshAllData();
         }
     }
 }

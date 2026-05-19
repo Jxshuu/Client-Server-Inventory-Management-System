@@ -54,26 +54,6 @@
             Margin="0,3"
             Click="Refresh_Click"/>
 
-            <Button Content="Test Server"
-            Height="35"
-            Margin="0,3"
-            Click="TestServer_Click"/>
-
-            <Button Content="Test View Books"
-            Height="35"
-            Margin="0,3"
-            Click="TestViewBooks_Click"/>
-
-            <Button Content="Test View Members"
-            Height="35"
-            Margin="0,3"
-            Click="TestViewMembers_Click"/>
-
-            <Button Content="Test View Loans"
-            Height="35"
-            Margin="0,3"
-            Click="TestViewLoans_Click"/>
-
             <Button Content="Initialise Database"
             Height="35"
             Margin="0,3"
