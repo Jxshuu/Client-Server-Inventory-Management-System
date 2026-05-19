@@ -8,7 +8,7 @@
 
     <Grid Margin="10">
         <Grid.RowDefinitions>
-            <RowDefinition Height="230"/>
+            <RowDefinition Height="280"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="40"/>
         </Grid.RowDefinitions>
@@ -53,6 +53,11 @@
             Height="35"
             Margin="0,3"
             Click="Refresh_Click"/>
+
+            <Button Content="Test Server"
+            Height="35"
+            Margin="0,3"
+            Click="TestServer_Click"/>
 
             <Button Content="Initialise Database"
             Height="35"

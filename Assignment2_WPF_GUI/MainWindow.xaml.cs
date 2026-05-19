@@ -1,5 +1,6 @@
 ﻿using Assignment2_WPF_GUI.GuiPresenters;
 using Assignment2_WPF_GUI.GuiViewData;
+using Assignment2_WPF_GUI.ServerConnection;
 using Controllers;
 using DTOs;
 using System.Windows;
@@ -135,6 +136,15 @@ namespace Assignment2_WPF_GUI
             StatusTextBlock.Text = viewData.Message;
 
             RefreshAllData();
+        }
+
+        private async void TestServer_Click(object sender, RoutedEventArgs e)
+        {
+            LibraryServerClient client = new LibraryServerClient("127.0.0.1", 5000);
+
+            string response = await client.SendMessageAsync("Hello server");
+
+            StatusTextBlock.Text = response;
         }
 
         private void InitialiseDatabase_Click(object sender, RoutedEventArgs e)
