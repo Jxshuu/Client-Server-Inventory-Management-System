@@ -7,6 +7,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Assignment2_StartingPoint",
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assignment2_StartingPoint_Tests", "Assignment2_StartingPoint_Tests\Assignment2_StartingPoint_Tests.csproj", "{12353BB1-9DD5-4217-BAFD-3309A0F4F64C}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assignment2_WPF_GUI", "Assignment2_WPF_GUI\Assignment2_WPF_GUI.csproj", "{4A4DB1A7-2571-4AD5-A4C6-10E373B2AB21}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -21,6 +23,10 @@ Global
 		{12353BB1-9DD5-4217-BAFD-3309A0F4F64C}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{12353BB1-9DD5-4217-BAFD-3309A0F4F64C}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{12353BB1-9DD5-4217-BAFD-3309A0F4F64C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4A4DB1A7-2571-4AD5-A4C6-10E373B2AB21}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4A4DB1A7-2571-4AD5-A4C6-10E373B2AB21}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4A4DB1A7-2571-4AD5-A4C6-10E373B2AB21}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4A4DB1A7-2571-4AD5-A4C6-10E373B2AB21}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
