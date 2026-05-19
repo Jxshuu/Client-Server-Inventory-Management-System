@@ -1,0 +1,53 @@
+﻿using Assignment2_Shared;
+using Assignment2_TestClient;
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+
+Console.WriteLine("Automatic test client started.");
+
+LibraryServerClient client = new LibraryServerClient("127.0.0.1", 5000);
+
+List<Task> tasks = new List<Task>();
+
+for (int i = 1; i <= 100; i++)
+{
+    tasks.Add(SendViewBooksRequest(client, i));
+    tasks.Add(SendViewMembersRequest(client, i));
+    tasks.Add(SendViewLoansRequest(client, i));
+}
+
+await Task.WhenAll(tasks);
+
+Console.WriteLine("Automatic test client finished.");
+Console.ReadLine();
+
+static async Task SendViewBooksRequest(LibraryServerClient client, int number)
+{
+    LibraryResponse response = await client.SendRequestAsync(new LibraryRequest
+    {
+        RequestType = "ViewBooks"
+    });
+
+    Console.WriteLine(number + " ViewBooks: " + response.Success);
+}
+
+static async Task SendViewMembersRequest(LibraryServerClient client, int number)
+{
+    LibraryResponse response = await client.SendRequestAsync(new LibraryRequest
+    {
+        RequestType = "ViewMembers"
+    });
+
+    Console.WriteLine(number + " ViewMembers: " + response.Success);
+}
+
+static async Task SendViewLoansRequest(LibraryServerClient client, int number)
+{
+    LibraryResponse response = await client.SendRequestAsync(new LibraryRequest
+    {
+        RequestType = "ViewLoans"
+    });
+
+    Console.WriteLine(number + " ViewLoans: " + response.Success);
+}
